@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LayoutRoot>
+  <RootPanel Orientation="Vertical">
+    <LayoutPanel Orientation="Horizontal" DockHeight="0.765956936076238*">
+      <LayoutAnchorablePaneGroup Orientation="Horizontal" DockWidth="250">
+        <LayoutAnchorablePane DockWidth="250">
+          <LayoutAnchorable AutoHideWidth="250" AutoHideMinWidth="100" AutoHideMinHeight="100" Title="Market Watch" ContentId="MarketWatch" LastActivationTimeStamp="04/01/2026 12:36:12" />
+          <LayoutAnchorable AutoHideMinWidth="100" AutoHideMinHeight="100" Title="Navigator" IsSelected="True" ContentId="Navigator" LastActivationTimeStamp="04/01/2026 12:36:13" />
+        </LayoutAnchorablePane>
+      </LayoutAnchorablePaneGroup>
+      <LayoutDocumentPaneGroup Orientation="Horizontal">
+        <LayoutDocumentPane>
+          <LayoutDocument Title="Market Watch" ContentId="market_watch" LastActivationTimeStamp="04/01/2026 12:36:02" />
+          <LayoutDocument Title="Navigator" IsSelected="True" IsLastFocusedDocument="True" ContentId="navigator" LastActivationTimeStamp="04/01/2026 12:36:03" />
+          <LayoutDocument Title="Terminal" ContentId="terminal" LastActivationTimeStamp="04/01/2026 12:35:48" />
+        </LayoutDocumentPane>
+      </LayoutDocumentPaneGroup>
+    </LayoutPanel>
+    <LayoutAnchorablePaneGroup Orientation="Vertical" DockHeight="154.99999999999994">
+      <LayoutAnchorablePane>
+        <LayoutAnchorable AutoHideHeight="200" AutoHideMinWidth="100" AutoHideMinHeight="100" Title="Terminal" IsSelected="True" ContentId="Terminal" />
+      </LayoutAnchorablePane>
+    </LayoutAnchorablePaneGroup>
+  </RootPanel>
+  <TopSide />
+  <RightSide />
+  <LeftSide />
+  <BottomSide />
+  <FloatingWindows />
+  <Hidden />
+</LayoutRoot>

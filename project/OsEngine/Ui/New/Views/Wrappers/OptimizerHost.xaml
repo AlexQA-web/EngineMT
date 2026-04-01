@@ -1,0 +1,6 @@
+<UserControl x:Class="OsEngine.Ui.New.Views.Wrappers.OptimizerHost"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Прокси-обёртка для OptimizerUi (WPF Window) -->
+    <!-- Не использует WindowsFormsHost, т.к. OptimizerUi - это WPF Window -->
+</UserControl>

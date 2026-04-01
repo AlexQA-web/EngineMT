@@ -1,0 +1,10 @@
+<UserControl x:Class="OsEngine.Ui.New.Views.Wrappers.StrategyPnlChartHost"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:wf="clr-namespace:System.Windows.Forms.Integration;assembly=WindowsFormsIntegration">
+
+    <Grid x:Name="ChartGrid">
+        <!-- WindowsFormsHost для StrategyPnlChartUi (WinForms Form) -->
+        <WindowsFormsHost x:Name="WinFormsHostChart" />
+    </Grid>
+</UserControl>

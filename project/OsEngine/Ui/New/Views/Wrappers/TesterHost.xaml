@@ -1,0 +1,6 @@
+<UserControl x:Class="OsEngine.Ui.New.Views.Wrappers.TesterHost"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Прокси-обёртка для TesterServerUi (WPF Window) -->
+    <!-- Не использует WindowsFormsHost, т.к. TesterServerUi - это WPF Window -->
+</UserControl>

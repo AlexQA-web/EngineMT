@@ -1,0 +1,6 @@
+<UserControl x:Class="OsEngine.Ui.New.Views.Wrappers.DataHost"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Прокси-обёртка для OsDataUi (WPF Window) -->
+    <!-- Не использует WindowsFormsHost, т.к. OsDataUi - это WPF Window -->
+</UserControl>

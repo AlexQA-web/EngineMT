@@ -1,0 +1,68 @@
+<UserControl x:Class="OsEngine.Ui.New.Views.Panels.ChartPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:OsEngine.Ui.New.Views.Panels"
+             xmlns:wfh="clr-namespace:System.Windows.Forms.Integration;assembly=WindowsFormsIntegration"
+             xmlns:wpf="clr-namespace:ScottPlot.WPF;assembly=ScottPlot.WPF"
+             xmlns:converters="clr-namespace:OsEngine.Ui.New.Converters"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    
+    <UserControl.Resources>
+        <converters:ChartTypeToVisibilityConverter x:Key="ChartTypeToVisibilityConverter"/>
+    </UserControl.Resources>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Toolbar -->
+        <ToolBarTray Grid.Row="0" Background="#2D2D3D">
+            <ToolBar Background="#2D2D3D">
+                <ComboBox x:Name="TimeFrameComboBox" Width="80" SelectedItem="{Binding TimeFrame}">
+                    <ComboBoxItem Content="M1"/>
+                    <ComboBoxItem Content="M5"/>
+                    <ComboBoxItem Content="M15"/>
+                    <ComboBoxItem Content="M30"/>
+                    <ComboBoxItem Content="H1"/>
+                    <ComboBoxItem Content="H4"/>
+                    <ComboBoxItem Content="D1"/>
+                </ComboBox>
+                
+                <Separator/>
+                
+                <ComboBox x:Name="SecurityComboBox" Width="120" DisplayMemberPath="SecurityName" SelectedItem="{Binding SecurityName}">
+                    <!-- Будет заполняться данными из ViewModel -->
+                </ComboBox>
+                
+                <Separator/>
+                
+                <Button Content="+" ToolTip="Добавить индикатор" Command="{Binding AddIndicatorCommand}"/>
+                <Button Content="-" ToolTip="Удалить индикатор" Command="{Binding RemoveIndicatorCommand}"/>
+                
+                <Separator/>
+                
+                <ComboBox x:Name="ChartTypeComboBox" Width="100" SelectedItem="{Binding ChartType}">
+                    <ComboBoxItem Content="WinForms"/>
+                    <ComboBoxItem Content="ScottPlot"/>
+                </ComboBox>
+            </ToolBar>
+        </ToolBarTray>
+        
+        <!-- Контейнер для графиков -->
+        <Grid Grid.Row="1" x:Name="ChartContainer">
+            <!-- Grid для WinForms графика (используется ChartCandleMaster.StartPaint()) -->
+            <Grid x:Name="ChartGrid" Visibility="{Binding ChartType, Converter={StaticResource ChartTypeToVisibilityConverter}, ConverterParameter='WinForms'}">
+                <wfh:WindowsFormsHost x:Name="ChartHost" />
+                <Rectangle x:Name="ChartRectangle" />
+            </Grid>
+            
+            <!-- ScottPlot WpfPlot -->
+            <wpf:WpfPlot x:Name="ScatterPlot" Visibility="{Binding ChartType, Converter={StaticResource ChartTypeToVisibilityConverter}, ConverterParameter='ScottPlot'}"/>
+        </Grid>
+    </Grid>
+</UserControl>

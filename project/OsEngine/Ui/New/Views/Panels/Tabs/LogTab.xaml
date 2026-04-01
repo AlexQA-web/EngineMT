@@ -1,0 +1,44 @@
+<UserControl x:Class="OsEngine.Ui.New.Views.Panels.Tabs.LogTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:OsEngine.Ui.New.Views.Panels.Tabs"
+             xmlns:viewModels="clr-namespace:OsEngine.Ui.New.ViewModels"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             d:DataContext="{d:DesignInstance Type=viewModels:TerminalViewModel}">
+    
+    <Grid>
+        <DataGrid x:Name="LogGrid"
+                  ItemsSource="{Binding LogEntries}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal"
+                  RowHeaderWidth="0"
+                  IsReadOnly="True"
+                  VirtualizingStackPanel.IsVirtualizing="True"
+                  VirtualizingStackPanel.VirtualizationMode="Recycling"
+                  ScrollViewer.CanContentScroll="True">
+            
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Время" 
+                                    Binding="{Binding Time, StringFormat=HH:mm:ss}" 
+                                    Width="100"/>
+                
+                <DataGridTextColumn Header="Уровень" 
+                                    Binding="{Binding Level}" 
+                                    Width="80"/>
+                
+                <DataGridTextColumn Header="Источник" 
+                                    Binding="{Binding Source}" 
+                                    Width="120"/>
+                
+                <DataGridTextColumn Header="Сообщение" 
+                                    Binding="{Binding Message}" 
+                                    Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>
